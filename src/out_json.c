@@ -32,6 +32,7 @@
 #include "bits.h"
 #include "dwg.h"
 #include "decode.h"
+#include "free.h"
 #include "out_json.h"
 
 #define DWG_LOGLEVEL DWG_LOGLEVEL_NONE
@@ -158,7 +159,8 @@ static char *_path_field (const char *path);
 #undef FORMAT_4BITS
 #undef FORMAT_RD
 #undef FORMAT_BD
-/* Seventeen significant digits round-trip an IEEE-754 double through strtod. */
+/* Seventeen significant digits round-trip an IEEE-754 double through strtod.
+ */
 #define FORMAT_RD "%.17g"
 #define FORMAT_BD FORMAT_RD
 #define FORMAT_RLL "%" PRIu64

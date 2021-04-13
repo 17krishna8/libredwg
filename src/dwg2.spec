@@ -1075,7 +1075,7 @@ DWG_ENTITY_END
   Border_fields (rs, right_border, 5);                                        \
   /* the encoder may allocate it for a r2007+ target from an older source, */ \
   /* so free it regardless of from_version */                                \
-  FREE { FIELD_TU (rs.format_string, 1); }                                    \
+  ON_FREE { FIELD_TU (rs.format_string, 1); }                                    \
   SINCE (R_2007)                                                             \
   {                                                                           \
     FIELD_BL (rs.data_type, 90);                                              \
@@ -1366,7 +1366,7 @@ DWG_OBJECT (VBA_PROJECT)
   }
   // before r2000 the data are not part of the object, but an import from DXF
   // or JSON still allocates them
-  FREE {
+  ON_FREE {
     FIELD_BINARY (data, FIELD_VALUE (data_size), 0);
   }
 
@@ -3442,7 +3442,7 @@ DWG_OBJECT_END
       FIELD_VECTOR (values, BL, num_values, 0);                       \
     }                                                                 \
   }                                                                   \
-  FREE { FIELD_TV (classname, 1); } /* set by the DXF importer */      \
+  ON_FREE { FIELD_TV (classname, 1); } /* set by the DXF importer */      \
   FIELD_B (dependent_on_compound_object, 290)
 
 #define AcDbAssocEdgePersSubentId_fields \
@@ -4360,7 +4360,7 @@ DWG_OBJECT_END
         } \
     }
 #define ACSH_SWEEP_free_acis \
-  FREE { \
+  ON_FREE { \
     if (_obj->shsw_encr_sat_data) \
       { \
         BITCODE_BL _i; \
